@@ -1,0 +1,116 @@
+/* ===========================
+   CARD DOKTER (Seperti Pemeriksaan)
+   =========================== */
+
+/* # Judul bagian dokter */
+.judul-dokter {
+    text-align: center;      /* # teks berada di tengah */
+    font-size: 30px;         /* # ukuran font besar */
+    margin-bottom: 25px;     /* # jarak bawah heading */
+    color: #333;             /* # warna teks abu gelap */
+}
+
+/* # Container utama semua card dokter */
+.dokter-container {
+    display: flex;           /* # menggunakan flex agar card sejajar */
+    justify-content: center; /* # card berada di tengah */
+    gap: 25px;               /* # jarak antar card */
+    flex-wrap: wrap;         /* # agar card turun ke bawah jika layar kecil */
+    width: 85%;              /* # lebar area card */
+    margin: auto;            /* # posisi container di tengah halaman */
+}
+
+/* # Card dokter (kotak individual) */
+.dokter-card {
+    width: 260px;                 /* # lebar card */
+    background: burlywood;        /* # warna background card */
+    border-radius: 15px;          /* # sudut card melengkung */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12); /* # bayangan lembut */
+    text-align: center;           /* # isi card rata tengah */
+    padding-bottom: 20px;         /* # jarak bawah card */
+    transition: transform 0.3s ease; /* # animasi halus saat hover */
+}
+
+/* # Efek saat kursor berada di atas card */
+.dokter-card:hover {
+    transform: translateY(-8px);  /* # card naik 8px */
+}
+
+/* # Gambar di dalam card dokter */
+.dokter-card img {
+    width: 100%;                 /* # gambar mengikuti lebar card */
+    height: 200px;               /* # tinggi tetap */
+    object-fit: cover;           /* # gambar tidak melebar/menyempit */
+    border-radius: 15px 15px 0 0; /* # sudut atas membulat */
+}
+
+/* # Nama dokter */
+.dokter-card h4 {
+    font-size: 22px;              /* # ukuran teks */
+    margin: 12px 0 5px;           /* # jarak sekitar */
+    color: #333;                  /* # warna teks */
+}
+
+/* # Profesi atau deskripsi dokter */
+.dokter-card p {
+    font-size: 16px;              /* # ukuran teks */
+    color: #666;                  /* # abu-abu */
+    margin-bottom: 15px;          /* # jarak bawah */
+}
+
+/* # Tombol Booking */
+.dokter-card button {
+    background: #0099cc;          /* # warna biru cerah */
+    color: #fff;                  /* # teks putih */
+    border: none;                 /* # tanpa garis pinggir */
+    padding: 10px 18px;           /* # ukuran tombol */
+    border-radius: 10px;          /* # sudut melengkung */
+    cursor: pointer;              /* # bentuk kursor berubah */
+    font-weight: bold;            /* # teks tebal */
+    transition: 0.3s ease;        /* # animasi hover */
+}
+
+/* # Efek saat tombol di-hover */
+.dokter-card button:hover {
+    background: #0077aa;          /* # warna biru lebih gelap */
+}
+
+/* ===========================
+   RESPONSIVE (LAYAR HP)
+   =========================== */
+
+/* # Ubah layout saat layar kecil */
+@media (max-width: 768px) {
+    .dokter-container {
+        flex-direction: column;   /* # card jadi satu kolom */
+        align-items: center;      /* # card berada di tengah */
+    }
+}
+
+/* ===========================
+   BACKGROUND HALAMAN DOKTER
+   =========================== */
+
+/* # Background utama seluruh halaman */
+body {
+    background: linear-gradient(135deg, bisque, #f8f1e7); /* # gradasi warna */
+    background-attachment: fixed;                         /* # background tidak ikut scroll */
+    font-family: 'Poppins', sans-serif;                   /* # font modern */
+}
+
+/* # Menambahkan background jejak kaki lembut */
+body::before {
+    content: "";                         /* # wajib untuk pseudo-element */
+    position: fixed;                     /* # selalu stay di background */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('Gambar/paw.png'); /* # gambar paw */
+    background-repeat: repeat;               /* # diulang */
+    background-size: 120px;                  /* # ukuran jejak kaki */
+    opacity: 0.07;                            /* # sangat samar */
+    pointer-events: none;                     /* # tidak mengganggu klik */
+}
+
+/* # Memberi padding*
